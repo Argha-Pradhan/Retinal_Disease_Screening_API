@@ -1,0 +1,33 @@
+{
+  "model": "DualScale-FusionB0 (Separable Branch A, 14x14 Attn, fusion_bn)",
+  "total_params": 4675067,
+  "keras_ckpt_mb": 68.74,
+  "onnx_fp32_mb": 17.76,
+  "latency_mean_ms": 11.18,
+  "latency_median_ms": 11.15,
+  "latency_p95_ms": 12.02,
+  "keras_test_accuracy": 0.8942,
+  "keras_test_macro_f1": 0.8918,
+  "keras_test_macro_auc_ovr": 0.9839,
+  "keras_test_abnormal_auc": 0.9817,
+  "onnx_test_accuracy": 0.8531,
+  "onnx_test_macro_f1": 0.8435,
+  "parity_fp32_vs_onnx_max_diff": {
+    "abnormal_flag": 2.1e-06,
+    "cam_features": 0.0001868,
+    "disease_class": 1.5e-06
+  },
+  "parity_mp_vs_onnx_max_diff": {
+    "disease_class": 0.0655415,
+    "abnormal_flag": 0.0287821
+  },
+  "onnx_input_name": "fundus_image",
+  "onnx_output_map": {
+    "abnormal_flag": "abnormal_flag",
+    "cam_features": "cam_features",
+    "disease_class": "disease_class"
+  },
+  "onnxruntime_version": "1.32.0",
+  "tensorflow_version": "2.21.0",
+  "keras_version": "3.13.2"
+}

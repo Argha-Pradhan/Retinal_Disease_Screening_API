@@ -1,0 +1,20 @@
+{
+  "idx_to_label": {
+    "0": "cataract",
+    "1": "diabetic_retinopathy",
+    "2": "glaucoma",
+    "3": "normal"
+  },
+  "normal_idx": 3,
+  "img_size": 224,
+  "input_range": [
+    0,
+    255
+  ],
+  "onnx_output_map": {
+    "abnormal_flag": "abnormal_flag",
+    "cam_features": "cam_features",
+    "disease_class": "disease_class"
+  },
+  "onnx_input_name": "fundus_image"
+}
