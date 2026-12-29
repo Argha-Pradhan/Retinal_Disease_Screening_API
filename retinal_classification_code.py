@@ -123,7 +123,7 @@ geom_and_color_aug = keras.Sequential(
         layers.RandomRotation(0.05, seed=SEED, dtype="float32"),      # ±18°
         layers.RandomZoom(0.10, seed=SEED, dtype="float32"),
         layers.RandomContrast(factor=0.15, value_range=(0, 255), seed=SEED, dtype="float32"),
-        layers.GaussianNoise(stddev=3.0, seed=SEED, dtype="float32"),
+        
     ],
     name="train_augment",
 )
@@ -159,6 +159,7 @@ def decode_resize(path, label, training=False):
 def augment_batch(images, targets, weights):
     images = geom_and_color_aug(images, training=True)
     images = tf.cast(images, tf.float32)
+    images = images + tf.random.normal(tf.shape(images), mean=0.0, stddev=3.0, dtype=tf.float32)
     if blur_layer is not None:
         images = blur_layer(images, training=True)
     else:
